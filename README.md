@@ -7,4 +7,4 @@
 
 指令集包括 ADD、SUB、AND、DEC、OUT、RL、RRC、MOV、LDI、CLR、LDA、STA、JMP、JC、JZ、HALT。指令码高 4 位是操作码，Rs、Rd 各占 2 位对应 R0~R3。执行阶段微地址由取指微指令 UPC 的第 10、9 位拼接 IR7~IR4 与低位 00000 得到，例如 RL Rd 的操作码是 0101，入口微地址 11 0101 00000，即 6A0H。
 
-用实验指导书的 check_1.asm（13 条非转移指令）和 check_2.asm（3 条转移指令）验证，正确结果 R0~R3 显示 00112233、IOL 显示 33。调试中处理过 JZ / JC 状态位读取与微地址切换的时序问题，以及 LDA / STA / JMP 读取 16 位地址时 BL、BH 顺序颠倒的问题。check_1.asm、check_2.asm 由实验指导书提供，运行截图见课程设计报告。
+用两段检测程序 check_1.asm（13 条非转移指令）和 check_2.asm（3 条转移指令）验证，正确结果 R0~R3 显示 00112233、IOL 显示 33。调试中处理过 JZ / JC 状态位读取与微地址切换的时序问题，以及 LDA / STA / JMP 读取 16 位地址时 BL、BH 顺序颠倒的问题。check_1.asm、check_2.asm 为设备配套检测程序，运行截图见设计说明。
